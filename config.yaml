@@ -1,0 +1,53 @@
+llm:
+  provider: "openai"
+  model_openai: "gpt-4o-mini"
+  model_gemini: "gemini-2.5-flash"
+  temperature: 0.3
+  max_tokens: 1000
+
+embedding:
+  openai_model: "text-embedding-3-small"
+  gemini_model: "models/text-embedding-004"
+
+vectordb:
+  faiss_openai: "./data/embeddings/faiss_openai"
+  faiss_gemini: "./data/embeddings/faiss_gemini"
+
+retrieval:
+  top_k: 5
+
+fusion:
+  weights:
+    faiss: 0.5
+    bm25: 0.3
+    sqlite: 0.2
+  normalize_scores: true
+  final_k: 5
+
+# sqlite:
+#   db_path: "./data/db/policy.db"
+#   table: "policy_faq"
+
+sqlite:
+  db_path: "./data/db/health.db"
+  table: "health_faq"
+
+
+bm25:
+  k1: 1.5
+  b: 0.75
+
+distillation:
+  max_tokens: 600
+  compression_prompt: |
+    You are a distillation assistant that summarizes retrieved context into concise,
+    factual statements, preserving all numerical details and policy rules.
+
+citations:
+  mode: "inline"     # inline or list
+  max_sources: 5
+
+hallucination:
+  enabled: true
+  contradiction_check: true
+  missing_evidence: true
